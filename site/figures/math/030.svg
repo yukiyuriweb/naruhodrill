@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 292" width="374" height="292">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="187" cy="144" r="132" fill="#fff7e4" stroke="#25364a" stroke-width="2"/>
+    <circle cx="143" cy="144" r="55" fill="#b9e2ef" stroke="#25364a" stroke-width="2"/>
+    <path d="M55 144 L319 144" fill="none" stroke="#bf523e" stroke-width="2.4"/>
+    <circle cx="143" cy="144" r="3.6" fill="#25364a" stroke="none" stroke-width="1.5"/>
+    <circle cx="187" cy="144" r="3.6" fill="#25364a" stroke="none" stroke-width="1.5"/>
+    <text x="71.5" y="168" font-size="13">3 cm</text>
+    <path d="M143 139 L143 110" fill="none" stroke="#798da0" stroke-width="1.2"/>
+    <text x="132" y="105" font-size="13">小さい 円の 中心</text>
+    <path d="M192 148 L210 181" fill="none" stroke="#798da0" stroke-width="1.2"/>
+    <text x="232" y="196" font-size="13">大きい 円の 中心</text>
+  </g>
+</svg>

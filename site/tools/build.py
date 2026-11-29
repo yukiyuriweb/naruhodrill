@@ -195,6 +195,72 @@ def math_020():
             if d + 4 == 12 and c + 4 == 9 and d + c + 4 + n == 32]
 
 
+def math_021():
+    red = 12 // 3 * 8
+    blue = 10 // 2 * 5
+    return [[red, abs(red - blue)]]
+
+
+def math_022():
+    start, check = 9 * 60 + 48, 10 * 60 + 24
+    pauses = [(9 * 60 + 56, 10 * 60 + 4), (10 * 60 + 11, 10 * 60 + 16)]
+    running = check - start - sum(end - begin for begin, end in pauses)
+    end = check + 30 - running
+    return [[running, end % 60]]
+
+
+def math_023():
+    purchases = [(120 * large + 95 * small, large)
+                 for large in range(38 // 8 + 1) for small in range(38 // 6 + 1)
+                 if 8 * large + 6 * small == 38]
+    cheapest = min(cost for cost, _ in purchases)
+    return [[large, cost] for cost, large in purchases if cost == cheapest]
+
+
+def math_024():
+    return [[sum(str(page).count("0") for page in range(1, end + 1)) for end in (99, 105)]]
+
+
+def math_025():
+    shapes = [{(0, 0), (1, 0), (0, 1), (1, 1)}, {(0, 0), (1, 0), (1, 1), (2, 1)}]
+    return [[4 * sum((x + dx, y + dy) not in cells for x, y in cells
+                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) for cells in shapes]]
+
+
+def math_026():
+    # 0.1m を単位にして、整数で長さを確かめる。
+    lengths = [18, 24, 16]
+    joined = 52
+    return [[overlap / 10, (joined + 12 - overlap) / 10]
+            for overlap in range(1, min(lengths)) if sum(lengths) - 2 * overlap == joined]
+
+
+def math_027():
+    pairs = (900, 800, 1100)
+    total = sum(pairs) // 2
+    return [[total, total - pairs[2]]]
+
+
+def math_028():
+    a, b, c = 18, 10, 8
+    return [[c + to_c, to_c] for to_b in range(a + 1) for to_c in range(a - to_b + 1)
+            if a - to_b - to_c == b + to_b == c + to_c]
+
+
+def math_029():
+    actual = 98 * 18 + 102 * 12
+    standard = 100 * (18 + 12)
+    choice = 1 if actual > standard else 2 if actual < standard else 3
+    return [[choice, abs(actual - standard)]]
+
+
+def math_030():
+    diameter, small_radius, left_gap = 24, 5, 3
+    large_center = diameter // 2
+    small_center = left_gap + small_radius
+    return [[diameter - (small_center + small_radius), abs(large_center - small_center)]]
+
+
 # ---- 論理パズルの検算 ----
 
 def logic_001():
@@ -280,6 +346,39 @@ def logic_006():
         if all(abs(a - b) > 1 for a, b in zip(columns, columns[1:])):
             answers.append([columns[1], columns[3]])
     return answers
+
+
+def logic_007():
+    answers = []
+    for box in range(1, 6):
+        claims = (box < 3, box > 2, box in (2, 4), box > 3)
+        if claims.count(False) == 1:
+            answers.append([box, claims.index(False) + 1])
+    return answers
+
+
+def logic_008():
+    labels = (1, 2, 3, 4)
+    return [[a, c] for a, b, c, d in permutations(range(1, 5))
+            if a + b == 5 and c > d and all(box != label for box, label in zip((a, b, c, d), labels))]
+
+
+def logic_009():
+    # 同じボタンを2回押すと元に戻るので、最短手順では各ボタンを高々1回使う。
+    target = [1, 0, 1, 1, 0, 1]
+    for count in range(6):
+        solutions = []
+        for buttons in combinations(range(5), count):
+            lamps = [0] * 6
+            for button in buttons:
+                lamps[button] ^= 1
+                lamps[button + 1] ^= 1
+            if lamps == target:
+                unused = [i + 1 for i in range(5) if i not in buttons]
+                solutions.append([count, *unused])
+        if solutions:
+            return solutions
+    return []
 
 
 # ---- 空間把握の検算 ----
@@ -408,8 +507,48 @@ def spatial_006():
     return [[i] for i, option in enumerate(options, 1) if option == mirrored]
 
 
-SOLVERS = {f"math/{i:03d}": globals()[f"math_{i:03d}"] for i in range(1, 21)}
-SOLVERS |= {f"{s}/{i:03d}": globals()[f"{s}_{i:03d}"] for s in ("logic", "spatial") for i in range(1, 7)}
+def spatial_007():
+    # 地図の左上が原点。はるさんの右は地図の右、りくさんの右は地図の上。
+    positions = [(0, 0), (4, 0), (0, 4), (4, 4)]
+    answers = []
+    for i, slide in enumerate(positions, 1):
+        park = {"木": (2, 2), "ベンチ": (3, 3), "すべり台": slide}
+        haru = sorted(park, key=lambda name: park[name][0])
+        riku = sorted(park, key=lambda name: -park[name][1])
+        if haru == ["すべり台", "木", "ベンチ"] and riku == ["すべり台", "ベンチ", "木"]:
+            answers.append([i])
+    return answers
+
+
+def spatial_008():
+    first = set(product((1, 2), (0, 1, 2)))
+    second = set(product((2, 3, 4), (1, 2)))
+    return [[len(first & second), len(first | second)]]
+
+
+def spatial_009():
+    piece = {(1, 0), (2, 0), (0, 1), (1, 1), (1, 2)}
+    holes = [
+        {(0, 0), (1, 0), (1, 1), (2, 1), (1, 2)},
+        {(2, 1), (1, 2), (2, 2), (3, 2), (2, 3)},
+        {(0, 0), (1, 0), (1, 1), (2, 1), (2, 2)},
+        {(2, 0), (1, 1), (2, 1), (3, 1), (3, 2)},
+    ]
+
+    def normalize(cells):
+        left = min(x for x, _ in cells)
+        top = min(y for _, y in cells)
+        return frozenset((x - left, y - top) for x, y in cells)
+
+    rotations = set()
+    for _ in range(4):
+        rotations.add(normalize(piece))
+        piece = {(-y, x) for x, y in piece}
+    return [[i] for i, hole in enumerate(holes, 1) if normalize(hole) in rotations]
+
+
+SOLVERS = {f"math/{i:03d}": globals()[f"math_{i:03d}"] for i in range(1, 31)}
+SOLVERS |= {f"{s}/{i:03d}": globals()[f"{s}_{i:03d}"] for s in ("logic", "spatial") for i in range(1, 10)}
 
 
 def texts(p, for_child=True):

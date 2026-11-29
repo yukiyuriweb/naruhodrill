@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 85" width="380" height="85">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="31" y="22" width="54" height="43" rx="5" fill="#f8dc9d" stroke="#25364a" stroke-width="1.5"/>
+    <path d="M31 31 L85 31" fill="none" stroke="#798da0" stroke-width="1"/>
+    <text x="58" y="54" font-size="19">ア</text>
+    <rect x="97" y="22" width="54" height="43" rx="5" fill="#f8dc9d" stroke="#25364a" stroke-width="1.5"/>
+    <path d="M97 31 L151 31" fill="none" stroke="#798da0" stroke-width="1"/>
+    <text x="124" y="54" font-size="19">イ</text>
+    <rect x="163" y="22" width="54" height="43" rx="5" fill="#f8dc9d" stroke="#25364a" stroke-width="1.5"/>
+    <path d="M163 31 L217 31" fill="none" stroke="#798da0" stroke-width="1"/>
+    <text x="190" y="54" font-size="19">ウ</text>
+    <rect x="229" y="22" width="54" height="43" rx="5" fill="#f8dc9d" stroke="#25364a" stroke-width="1.5"/>
+    <path d="M229 31 L283 31" fill="none" stroke="#798da0" stroke-width="1"/>
+    <text x="256" y="54" font-size="19">エ</text>
+    <rect x="295" y="22" width="54" height="43" rx="5" fill="#f8dc9d" stroke="#25364a" stroke-width="1.5"/>
+    <path d="M295 31 L349 31" fill="none" stroke="#798da0" stroke-width="1"/>
+    <text x="322" y="54" font-size="19">オ</text>
+  </g>
+</svg>

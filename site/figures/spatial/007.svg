@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 302" width="390" height="302">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="160" y="19" font-size="19">公園の 地図</text>
+    <rect x="80" y="29" width="160" height="114" rx="5" fill="#f4faee" stroke="#798da0" stroke-width="1.5"/>
+    <circle cx="99" cy="45" r="12" fill="#fffefa" stroke="#798da0" stroke-width="1.1"/>
+    <text x="99" y="50" font-size="15">ア</text>
+    <circle cx="221" cy="45" r="12" fill="#fffefa" stroke="#798da0" stroke-width="1.1"/>
+    <text x="221" y="50" font-size="15">イ</text>
+    <circle cx="99" cy="123" r="12" fill="#fffefa" stroke="#798da0" stroke-width="1.1"/>
+    <text x="99" y="128" font-size="15">ウ</text>
+    <circle cx="221" cy="123" r="12" fill="#fffefa" stroke="#798da0" stroke-width="1.1"/>
+    <text x="221" y="128" font-size="15">エ</text>
+    <rect x="158" y="84" width="4" height="12" rx="0" fill="#946741" stroke="none" stroke-width="1.5"/>
+    <circle cx="160" cy="81" r="10" fill="#b6d8ac" stroke="#25364a" stroke-width="1.2"/>
+    <rect x="180" y="93" width="26" height="9" rx="2" fill="#f8dc9d" stroke="#25364a" stroke-width="1.2"/>
+    <path d="M179 104 L207 104" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M183 104 L183 110" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M203 104 L203 110" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M160 174 v-22 m-5 5 l5 -5 l5 5" fill="none" stroke="#28708a" stroke-width="2"/>
+    <text x="160" y="192" font-size="16">はる</text>
+    <path d="M266 86 h-19 m5 -5 l-5 5 l5 5" fill="none" stroke="#28708a" stroke-width="2"/>
+    <text x="292" y="92" font-size="16">りく</text>
+    <rect x="12" y="207" width="176" height="85" rx="6" fill="#f6f8fb" stroke="#798da0" stroke-width="1"/>
+    <text x="100" y="228" font-size="17">はるさん</text>
+    <path d="M38 262 v-19 h9 l16 19" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M38 251 h9 m-9 6 h14" fill="none" stroke="#798da0" stroke-width="1.2"/>
+    <text x="49" y="280" font-size="12">すべり台</text>
+    <rect x="98" y="251" width="4" height="12" rx="0" fill="#946741" stroke="none" stroke-width="1.5"/>
+    <circle cx="100" cy="248" r="10" fill="#b6d8ac" stroke="#25364a" stroke-width="1.2"/>
+    <text x="100" y="280" font-size="12">木</text>
+    <rect x="138" y="245" width="26" height="9" rx="2" fill="#f8dc9d" stroke="#25364a" stroke-width="1.2"/>
+    <path d="M137 256 L165 256" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M141 256 L141 262" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M161 256 L161 262" fill="none" stroke="#25364a" stroke-width="2"/>
+    <text x="151" y="280" font-size="12">ベンチ</text>
+    <rect x="202" y="207" width="176" height="85" rx="6" fill="#f6f8fb" stroke="#798da0" stroke-width="1"/>
+    <text x="290" y="228" font-size="17">りくさん</text>
+    <path d="M228 262 v-19 h9 l16 19" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M228 251 h9 m-9 6 h14" fill="none" stroke="#798da0" stroke-width="1.2"/>
+    <text x="239" y="280" font-size="12">すべり台</text>
+    <rect x="277" y="245" width="26" height="9" rx="2" fill="#f8dc9d" stroke="#25364a" stroke-width="1.2"/>
+    <path d="M276 256 L304 256" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M280 256 L280 262" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M300 256 L300 262" fill="none" stroke="#25364a" stroke-width="2"/>
+    <text x="290" y="280" font-size="12">ベンチ</text>
+    <rect x="339" y="251" width="4" height="12" rx="0" fill="#946741" stroke="none" stroke-width="1.5"/>
+    <circle cx="341" cy="248" r="10" fill="#b6d8ac" stroke="#25364a" stroke-width="1.2"/>
+    <text x="341" y="280" font-size="12">木</text>
+  </g>
+</svg>

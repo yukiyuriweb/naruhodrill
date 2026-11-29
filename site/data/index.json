@@ -139,6 +139,76 @@
    "lv": "Lv.3",
    "area": "データの活用（表）",
    "status": "published"
+  },
+  {
+   "id": "021",
+   "title": "もとの リボンは どちらが 長い？",
+   "lv": "Lv.2〜3",
+   "area": "分数（同じ 大きさの 一つ分）",
+   "status": "published"
+  },
+  {
+   "id": "022",
+   "title": "水を 出して いた 時間",
+   "lv": "Lv.3",
+   "area": "時こくと 時間（止まった 時間を のぞく）",
+   "status": "published"
+  },
+  {
+   "id": "023",
+   "title": "38まいを いちばん 安く",
+   "lv": "Lv.3",
+   "area": "かけ算と たし算（組み合わせと ねだん）",
+   "status": "published"
+  },
+  {
+   "id": "024",
+   "title": "ページの 0を 数えよう",
+   "lv": "Lv.2〜3",
+   "area": "数の しくみ（けたごとに 分けて 数える）",
+   "status": "published"
+  },
+  {
+   "id": "025",
+   "title": "同じ 4まいで まわりは？",
+   "lv": "Lv.3",
+   "area": "図形（はり合わせて かくれる 長さ）",
+   "status": "published"
+  },
+  {
+   "id": "026",
+   "title": "ひもを つなぐ ときの 重なり",
+   "lv": "Lv.3",
+   "area": "小数の たし算・ひき算",
+   "status": "published"
+  },
+  {
+   "id": "027",
+   "title": "三つの ふくろを 二つずつ はかる",
+   "lv": "Lv.3",
+   "area": "重さ（同じ ふくろを 二回 数える）",
+   "status": "published"
+  },
+  {
+   "id": "028",
+   "title": "同じ 高さの ぼうに するには",
+   "lv": "Lv.3",
+   "area": "表と ぼうグラフ（合わせた 数を ならす）",
+   "status": "published"
+  },
+  {
+   "id": "029",
+   "title": "100円なら いくら？",
+   "lv": "Lv.3",
+   "area": "計算の くふう（100円を もとに くらべる）",
+   "status": "published"
+  },
+  {
+   "id": "030",
+   "title": "大きな 円の 中の 小さな 円",
+   "lv": "Lv.3",
+   "area": "円（{直径|ちょっけい}と 中心の 場所）",
+   "status": "published"
   }
  ],
  "kokugo": [
@@ -253,6 +323,76 @@
    "lv": "Lv.2〜3",
    "area": "読むこと（説明文）・問いと答え",
    "status": "published"
+  },
+  {
+   "id": "017",
+   "title": "たなを 見つける 二つの 手がかり",
+   "lv": "Lv.3",
+   "area": "説明文（れいと まとめ）",
+   "status": "published"
+  },
+  {
+   "id": "018",
+   "title": "同じ 紙で 作った 二つの はし",
+   "lv": "Lv.3",
+   "area": "説明文（しらべ方と わかった こと）",
+   "status": "published"
+  },
+  {
+   "id": "019",
+   "title": "地図の 小さな 丸",
+   "lv": "Lv.3",
+   "area": "物語文（行動から 気持ちを 読む）",
+   "status": "published"
+  },
+  {
+   "id": "020",
+   "title": "ぬれた いすの となり",
+   "lv": "Lv.3",
+   "area": "物語文（同じ 行動の 見え方）",
+   "status": "published"
+  },
+  {
+   "id": "021",
+   "title": "赤いのは どっち？",
+   "lv": "Lv.2〜3",
+   "area": "文の 組み立て（どの 言葉を くわしく するか）",
+   "status": "published"
+  },
+  {
+   "id": "022",
+   "title": "ばらばらに なった お知らせ",
+   "lv": "Lv.3",
+   "area": "文と 文の つながり（先に 出す 情報）",
+   "status": "published"
+  },
+  {
+   "id": "023",
+   "title": "早い 電車と 速い 電車",
+   "lv": "Lv.2〜3",
+   "area": "漢字（同じ 読みを 使い分ける）",
+   "status": "published"
+  },
+  {
+   "id": "024",
+   "title": "はじめての 人にも わかる はり紙",
+   "lv": "Lv.3",
+   "area": "つたえる 文（読み手が 知りたい こと）",
+   "status": "published"
+  },
+  {
+   "id": "025",
+   "title": "「一日」は なんと 読む？",
+   "lv": "Lv.2〜3",
+   "area": "漢字（前後の 言葉から 読み方を 決める）",
+   "status": "published"
+  },
+  {
+   "id": "026",
+   "title": "雨上がりの 小さな 空",
+   "lv": "Lv.3",
+   "area": "詩（言葉が 表す 様子）",
+   "status": "published"
   }
  ],
  "logic": [
@@ -297,6 +437,27 @@
    "lv": "Lv.3",
    "area": "マスの きまりを 使って しぼる",
    "status": "published"
+  },
+  {
+   "id": "007",
+   "title": "どの はこに 入って いる？",
+   "lv": "Lv.3",
+   "area": "発言の うち どれが 本当かを しぼる",
+   "status": "published"
+  },
+  {
+   "id": "008",
+   "title": "どの ふだも まちがい",
+   "lv": "Lv.3",
+   "area": "合計を 手がかりに 中の 数を しぼる",
+   "status": "published"
+  },
+  {
+   "id": "009",
+   "title": "となりどうしの ランプ",
+   "lv": "Lv.3",
+   "area": "はしから 切りかえ方を 決める",
+   "status": "published"
   }
  ],
  "spatial": [
@@ -340,6 +501,27 @@
    "title": "かがみの 中の やじるし",
    "lv": "Lv.2〜3",
    "area": "ならび方と 一つずつの 向きを うら返す",
+   "status": "published"
+  },
+  {
+   "id": "007",
+   "title": "すべり台は どこ？",
+   "lv": "Lv.3",
+   "area": "二つの 見え方を 地図に 合わせる",
+   "status": "published"
+  },
+  {
+   "id": "008",
+   "title": "二つの かげを 重ねると",
+   "lv": "Lv.3",
+   "area": "別々の かげを 同じ マスに 重ねる",
+   "status": "published"
+  },
+  {
+   "id": "009",
+   "title": "回して はまる ピース",
+   "lv": "Lv.3",
+   "area": "形の 出っぱりを たどって 回す",
    "status": "published"
   }
  ]

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 135" width="316" height="135">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="59" y="23" font-size="19">ア</text>
+    <rect x="15" y="34" width="44" height="44" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.1"/>
+    <rect x="59" y="34" width="44" height="44" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.1"/>
+    <rect x="15" y="78" width="44" height="44" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.1"/>
+    <rect x="59" y="78" width="44" height="44" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.1"/>
+    <path d="M15 34 L59 34" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M15 34 L15 78" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M59 34 L103 34" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M103 34 L103 78" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M15 122 L59 122" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M15 78 L15 122" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M103 78 L103 122" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M59 122 L103 122" fill="none" stroke="#25364a" stroke-width="2"/>
+    <text x="228" y="23" font-size="19">イ</text>
+    <rect x="162" y="34" width="44" height="44" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.1"/>
+    <rect x="206" y="34" width="44" height="44" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.1"/>
+    <rect x="206" y="78" width="44" height="44" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.1"/>
+    <rect x="250" y="78" width="44" height="44" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.1"/>
+    <path d="M162 34 L206 34" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M162 78 L206 78" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M162 34 L162 78" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M206 34 L250 34" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M250 34 L250 78" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M206 122 L250 122" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M206 78 L206 122" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M250 78 L294 78" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M294 78 L294 122" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M250 122 L294 122" fill="none" stroke="#25364a" stroke-width="2"/>
+  </g>
+</svg>

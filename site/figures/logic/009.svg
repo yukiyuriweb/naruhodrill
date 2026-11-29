@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 94" width="380" height="94">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="29" r="17" fill="#fffefa" stroke="#25364a" stroke-width="1.5"/>
+    <text x="38" y="35" font-size="17">ア</text>
+    <path d="M38 46 v15 h61 v-15" fill="none" stroke="#798da0" stroke-width="1.5"/>
+    <rect x="55" y="52" width="27" height="27" rx="5" fill="#b9e2ef" stroke="#25364a" stroke-width="1"/>
+    <text x="68.5" y="72" font-size="18">①</text>
+    <circle cx="99" cy="29" r="17" fill="#fffefa" stroke="#25364a" stroke-width="1.5"/>
+    <text x="99" y="35" font-size="17">イ</text>
+    <path d="M99 46 v15 h61 v-15" fill="none" stroke="#798da0" stroke-width="1.5"/>
+    <rect x="116" y="52" width="27" height="27" rx="5" fill="#b9e2ef" stroke="#25364a" stroke-width="1"/>
+    <text x="129.5" y="72" font-size="18">②</text>
+    <circle cx="160" cy="29" r="17" fill="#fffefa" stroke="#25364a" stroke-width="1.5"/>
+    <text x="160" y="35" font-size="17">ウ</text>
+    <path d="M160 46 v15 h61 v-15" fill="none" stroke="#798da0" stroke-width="1.5"/>
+    <rect x="177" y="52" width="27" height="27" rx="5" fill="#b9e2ef" stroke="#25364a" stroke-width="1"/>
+    <text x="190.5" y="72" font-size="18">③</text>
+    <circle cx="221" cy="29" r="17" fill="#fffefa" stroke="#25364a" stroke-width="1.5"/>
+    <text x="221" y="35" font-size="17">エ</text>
+    <path d="M221 46 v15 h61 v-15" fill="none" stroke="#798da0" stroke-width="1.5"/>
+    <rect x="238" y="52" width="27" height="27" rx="5" fill="#b9e2ef" stroke="#25364a" stroke-width="1"/>
+    <text x="251.5" y="72" font-size="18">④</text>
+    <circle cx="282" cy="29" r="17" fill="#fffefa" stroke="#25364a" stroke-width="1.5"/>
+    <text x="282" y="35" font-size="17">オ</text>
+    <path d="M282 46 v15 h61 v-15" fill="none" stroke="#798da0" stroke-width="1.5"/>
+    <rect x="299" y="52" width="27" height="27" rx="5" fill="#b9e2ef" stroke="#25364a" stroke-width="1"/>
+    <text x="312.5" y="72" font-size="18">⑤</text>
+    <circle cx="343" cy="29" r="17" fill="#fffefa" stroke="#25364a" stroke-width="1.5"/>
+    <text x="343" y="35" font-size="17">カ</text>
+  </g>
+</svg>

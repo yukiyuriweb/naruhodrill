@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 201" width="298" height="201">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M49 168 L275 168" fill="none" stroke="#798da0" stroke-width="1.1"/>
+    <text x="32" y="172" font-size="13">0</text>
+    <path d="M49 154 L275 154" fill="none" stroke="#798da0" stroke-width="0.7"/>
+    <path d="M49 140 L275 140" fill="none" stroke="#798da0" stroke-width="1.1"/>
+    <text x="32" y="144" font-size="13">4</text>
+    <path d="M49 126 L275 126" fill="none" stroke="#798da0" stroke-width="0.7"/>
+    <path d="M49 112 L275 112" fill="none" stroke="#798da0" stroke-width="1.1"/>
+    <text x="32" y="116" font-size="13">8</text>
+    <path d="M49 98 L275 98" fill="none" stroke="#798da0" stroke-width="0.7"/>
+    <path d="M49 84 L275 84" fill="none" stroke="#798da0" stroke-width="1.1"/>
+    <text x="32" y="88" font-size="13">12</text>
+    <path d="M49 70 L275 70" fill="none" stroke="#798da0" stroke-width="0.7"/>
+    <path d="M49 56 L275 56" fill="none" stroke="#798da0" stroke-width="1.1"/>
+    <text x="32" y="60" font-size="13">16</text>
+    <path d="M49 42 L275 42" fill="none" stroke="#798da0" stroke-width="0.7"/>
+    <path d="M49 28 L275 28" fill="none" stroke="#798da0" stroke-width="1.1"/>
+    <text x="32" y="32" font-size="13">20</text>
+    <text x="28" y="14" font-size="13">（こ）</text>
+    <path d="M49 23 L49 168" fill="none" stroke="#25364a" stroke-width="2"/>
+    <path d="M49 168 L275 168" fill="none" stroke="#25364a" stroke-width="2"/>
+    <rect x="75" y="42" width="30" height="126" rx="0" fill="#b9e2ef" stroke="#25364a" stroke-width="1.2"/>
+    <text x="90" y="190" font-size="17">ア</text>
+    <rect x="147" y="98" width="30" height="70" rx="0" fill="#b9e2ef" stroke="#25364a" stroke-width="1.2"/>
+    <text x="162" y="190" font-size="17">イ</text>
+    <rect x="219" y="112" width="30" height="56" rx="0" fill="#b9e2ef" stroke="#25364a" stroke-width="1.2"/>
+    <text x="234" y="190" font-size="17">ウ</text>
+  </g>
+</svg>
