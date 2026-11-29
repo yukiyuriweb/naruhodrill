@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 165" width="405" height="165">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="82" y="22" font-size="17">はじめの 箱</text>
+    <polygon points="27,57 88,57 88,119 27,119" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <polygon points="27,57 64,34 125,34 88,57" fill="#b9e2ef" stroke="#25364a" stroke-width="1.6"/>
+    <polygon points="88,57 125,34 125,96 88,119" fill="#b6d8ac" stroke="#25364a" stroke-width="1.6"/>
+    <text x="57" y="95" font-size="22">ウ</text>
+    <text x="76" y="52" font-size="18">ア</text>
+    <text x="107" y="83" font-size="20">イ</text>
+    <text x="72" y="149" font-size="13">下 エ・左 オ・おく カ</text>
+    <text x="281" y="22" font-size="17">真上から 見た 道</text>
+    <rect x="181" y="89" width="69" height="52" rx="0" fill="#b9e2ef" stroke="#798da0" stroke-width="1.2"/>
+    <rect x="250" y="89" width="69" height="52" rx="0" fill="#f4f8fc" stroke="#798da0" stroke-width="1.2"/>
+    <rect x="250" y="37" width="69" height="52" rx="0" fill="#f4f8fc" stroke="#798da0" stroke-width="1.2"/>
+    <rect x="319" y="37" width="69" height="52" rx="0" fill="#f8dc9d" stroke="#798da0" stroke-width="1.2"/>
+    <text x="215.5" y="121" font-size="15">はじめ</text>
+    <text x="353.5" y="69" font-size="15">おわり</text>
+    <path d="M246 115 h26 m-5 -5 l5 5 l-5 5 M284 103 v-24 m-5 5 l5 -5 l5 5 M296 63 h26 m-5 -5 l5 5 l-5 5" fill="none" stroke="#25364a" stroke-width="2"/>
+    <text x="281" y="149" font-size="14">手前</text>
+  </g>
+</svg>

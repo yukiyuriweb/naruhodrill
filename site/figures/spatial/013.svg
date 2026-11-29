@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 219" width="364" height="219">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="180" y="25" font-size="17">真上から 見た 箱</text>
+    <rect x="89" y="67" width="192" height="96" rx="0" fill="#f8faff" stroke="#25364a" stroke-width="2"/>
+    <text x="62" y="119" font-size="23">ア</text>
+    <text x="185" y="59" font-size="17">イ　4 cm</text>
+    <text x="316" y="119" font-size="23">ウ</text>
+    <text x="147" y="196" font-size="17">エ　4 cm</text>
+    <text x="63" y="151" font-size="14">2 cm</text>
+    <text x="315" y="151" font-size="14">2 cm</text>
+    <circle cx="89" cy="115" r="6" fill="#25364a" stroke="#25364a" stroke-width="1"/>
+    <text x="233" y="170" font-size="24">★</text>
+    <path d="M233 177 v7 h48 v-7" fill="none" stroke="#25364a" stroke-width="1.2"/>
+    <text x="257" y="205" font-size="14">1 cm</text>
+  </g>
+</svg>

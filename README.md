@@ -27,3 +27,5 @@ uv run site/tools/serve.py            # ローカルで確認（http://localhost
 ```
 
 問題の `status` が `published` のものだけが公開されます。
+
+論理・空間の問題をまとめて追加するとき、問題数の指定がなければ各5問を作ります。

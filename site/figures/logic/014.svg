@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 195" width="380" height="195">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M109 141 L271 141" fill="none" stroke="#798da0" stroke-width="2.5"/>
+    <path d="M271 141 L190 38" fill="none" stroke="#798da0" stroke-width="2.5"/>
+    <path d="M190 38 L109 141" fill="none" stroke="#798da0" stroke-width="2.5"/>
+    <path d="M54 38 L109 141" fill="none" stroke="#798da0" stroke-width="2.5"/>
+    <path d="M54 38 L190 38" fill="none" stroke="#798da0" stroke-width="2.5"/>
+    <path d="M326 38 L271 141" fill="none" stroke="#798da0" stroke-width="2.5"/>
+    <path d="M326 38 L190 38" fill="none" stroke="#798da0" stroke-width="2.5"/>
+    <circle cx="109" cy="141" r="19" fill="#b9e2ef" stroke="#25364a" stroke-width="1.7"/>
+    <text x="109" y="148" font-size="19">ア</text>
+    <circle cx="271" cy="141" r="19" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="271" y="148" font-size="19">イ</text>
+    <circle cx="190" cy="38" r="19" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="190" y="45" font-size="19">ウ</text>
+    <circle cx="54" cy="38" r="19" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="54" y="45" font-size="19">エ</text>
+    <circle cx="326" cy="38" r="19" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="326" y="45" font-size="19">オ</text>
+    <text x="109" y="181" font-size="15">②に 行う</text>
+  </g>
+</svg>

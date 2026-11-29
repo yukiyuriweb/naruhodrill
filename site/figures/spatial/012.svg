@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 235" width="408" height="235">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="31,220 159,220 159,176.8 31,176.8" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <polygon points="159,220 223,172 223,128.8 159,176.8" fill="#e3b76e" stroke="#25364a" stroke-width="1.6"/>
+    <polygon points="31,176.8 159,176.8 223,128.8 95,128.8" fill="#fff1c6" stroke="#25364a" stroke-width="1.6"/>
+    <polygon points="55,170.8 151,170.8 151,70 55,70" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <polygon points="151,170.8 199,134.8 199,34 151,70" fill="#e3b76e" stroke="#25364a" stroke-width="1.6"/>
+    <polygon points="55,70 151,70 199,34 103,34" fill="#fff1c6" stroke="#25364a" stroke-width="1.6"/>
+    <polygon points="103,58 135,58 151,46 119,46" fill="#775c3b" stroke="#25364a" stroke-width="1.6"/>
+    <path d="M38 88 H151 L199 52" fill="none" stroke="#b13c2c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="28.0" y="93.0" font-size="16">①</text>
+    <path d="M38 140.2 H151 L199 104.2" fill="none" stroke="#b13c2c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="28.0" y="145.2" font-size="16">②</text>
+    <path d="M14 200.2 H159 L223 152.2" fill="none" stroke="#b13c2c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="4" y="205.2" font-size="16">③</text>
+    <text x="313" y="20" font-size="16">切った 面の 形</text>
+    <text x="267" y="48" font-size="17">ア</text>
+    <rect x="235.0" y="61" width="64" height="64" rx="0" fill="#f8dc9d" stroke="#25364a" stroke-width="1.35"/>
+    <text x="357" y="48" font-size="17">イ</text>
+    <rect x="333.0" y="61" width="48" height="48" rx="0" fill="#f8dc9d" stroke="#25364a" stroke-width="1.35"/>
+    <rect x="349" y="77.0" width="16" height="16" rx="0" fill="#fffefa" stroke="#25364a" stroke-width="1.35"/>
+    <text x="267" y="149" font-size="17">ウ</text>
+    <rect x="235.0" y="162" width="64" height="64" rx="0" fill="#f8dc9d" stroke="#25364a" stroke-width="1.35"/>
+    <rect x="259" y="186.0" width="16" height="16" rx="0" fill="#fffefa" stroke="#25364a" stroke-width="1.35"/>
+    <text x="357" y="149" font-size="17">エ</text>
+    <rect x="333.0" y="162" width="48" height="48" rx="0" fill="#f8dc9d" stroke="#25364a" stroke-width="1.35"/>
+  </g>
+</svg>

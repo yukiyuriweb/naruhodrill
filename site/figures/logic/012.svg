@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 230" width="380" height="230">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="15" y="8" width="350" height="101" rx="7" fill="#f6f8fb" stroke="#798da0" stroke-width="1"/>
+    <text x="56" y="33" font-size="16">1回目</text>
+    <path d="M119 82 L149 44 L179 82 M253 60 L283 30 L313 60" fill="none" stroke="#798da0" stroke-width="1.25"/>
+    <path d="M119 82 q30 17 60 0" fill="none" stroke="#25364a" stroke-width="1.6"/>
+    <circle cx="136" cy="69" r="12" fill="#f8dc9d" stroke="#25364a" stroke-width="1.1"/>
+    <text x="136" y="74" font-size="14">ア</text>
+    <circle cx="162" cy="69" r="12" fill="#f8dc9d" stroke="#25364a" stroke-width="1.1"/>
+    <text x="162" y="74" font-size="14">イ</text>
+    <path d="M253 60 q30 17 60 0" fill="none" stroke="#25364a" stroke-width="1.6"/>
+    <circle cx="270" cy="47" r="12" fill="#f8dc9d" stroke="#25364a" stroke-width="1.1"/>
+    <text x="270" y="52" font-size="14">ウ</text>
+    <circle cx="296" cy="47" r="12" fill="#f8dc9d" stroke="#25364a" stroke-width="1.1"/>
+    <text x="296" y="52" font-size="14">エ</text>
+    <path d="M149 44 L283 30" fill="none" stroke="#25364a" stroke-width="1.8"/>
+    <path d="M203 74 L216 38 L229 74 Z" fill="#d9e1e9" stroke="#25364a" stroke-width="1.1"/>
+    <text x="216" y="100" font-size="16">左が 下がる</text>
+    <rect x="15" y="120" width="350" height="101" rx="7" fill="#f6f8fb" stroke="#798da0" stroke-width="1"/>
+    <text x="56" y="145" font-size="16">2回目</text>
+    <path d="M119 183 L149 149 L179 183 M253 183 L283 149 L313 183" fill="none" stroke="#798da0" stroke-width="1.25"/>
+    <path d="M119 183 q30 17 60 0" fill="none" stroke="#25364a" stroke-width="1.6"/>
+    <circle cx="136" cy="170" r="12" fill="#f8dc9d" stroke="#25364a" stroke-width="1.1"/>
+    <text x="136" y="175" font-size="14">ア</text>
+    <circle cx="162" cy="170" r="12" fill="#f8dc9d" stroke="#25364a" stroke-width="1.1"/>
+    <text x="162" y="175" font-size="14">ウ</text>
+    <path d="M253 183 q30 17 60 0" fill="none" stroke="#25364a" stroke-width="1.6"/>
+    <circle cx="270" cy="170" r="12" fill="#f8dc9d" stroke="#25364a" stroke-width="1.1"/>
+    <text x="270" y="175" font-size="14">エ</text>
+    <circle cx="296" cy="170" r="12" fill="#f8dc9d" stroke="#25364a" stroke-width="1.1"/>
+    <text x="296" y="175" font-size="14">オ</text>
+    <path d="M149 149 L283 149" fill="none" stroke="#25364a" stroke-width="1.8"/>
+    <path d="M203 186 L216 150 L229 186 Z" fill="#d9e1e9" stroke="#25364a" stroke-width="1.1"/>
+    <text x="216" y="212" font-size="16">つり合う</text>
+  </g>
+</svg>

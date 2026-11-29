@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 233" width="378" height="233">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="225" y="147" width="103" height="72" rx="0" fill="#f3c0b5" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="165" y="106" width="103" height="72" rx="0" fill="#b6d8ac" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="105" y="65" width="103" height="72" rx="0" fill="#f8dc9d" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="45" y="24" width="103" height="72" rx="0" fill="#b9e2ef" stroke="#25364a" stroke-width="1.8"/>
+    <path d="M105 96 V65 H148" stroke="#25364a" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <path d="M165 137 V106 H208" stroke="#25364a" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <path d="M225 178 V147 H268" stroke="#25364a" fill="none" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <text x="120" y="80" font-size="22">ウ</text>
+    <text x="180" y="121" font-size="22">ア</text>
+    <text x="240" y="162" font-size="22">エ</text>
+    <text x="300" y="203" font-size="22">イ</text>
+  </g>
+</svg>

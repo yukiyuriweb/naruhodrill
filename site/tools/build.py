@@ -381,6 +381,75 @@ def logic_009():
     return []
 
 
+def logic_010():
+    # (星, 赤いシール, 上のたな)。色について書かれていない選択肢は両方試す。
+    options = [(True, None, False), (False, True, True),
+               (False, True, False), (True, False, True)]
+    possible = {(star, red, upper) for star, red, upper in product((False, True), repeat=3)
+                if (not star or red) and (not red or upper)}
+    return [[i] for i, option in enumerate(options, 1)
+            if any(all(wanted is None or wanted == actual for wanted, actual in zip(option, card))
+                   for card in possible)]
+
+
+def logic_011():
+    people = ("ゆい", "そう", "みき")
+    answers = []
+    for i, person in enumerate(people, 1):
+        yui = person == "そう"
+        so = person != "みき"
+        claims = (yui, so, yui and so)
+        if claims.count(True) == 1:
+            answers.append([i, claims.index(True) + 1])
+    return answers
+
+
+def logic_012():
+    weighings = [("アイ", "ウエ", 1), ("アウ", "エオ", 0)]
+    return [[i, choice] for i, odd in enumerate("アイウエオ", 1)
+            for choice, delta in enumerate((1, -1), 1)
+            if all(delta * ((odd in left) - (odd in right)) == result
+                   for left, right, result in weighings)]
+
+
+def logic_013():
+    next_stops = {
+        "スタート": ("ア", "イ"), "ア": ("ウ", "エ"), "イ": ("エ",),
+        "ウ": ("オ",), "エ": ("ウ", "カ"), "オ": ("ゴール",), "カ": ("ゴール",),
+    }
+
+    def routes(path):
+        if path[-1] == "ゴール":
+            yield path
+        for stop in next_stops.get(path[-1], ()):
+            yield from routes((*path, stop))
+
+    stamped = [path for path in routes(("スタート",)) if "イ" in path]
+    shortest = min(len(path) - 1 for path in stamped)
+    return [[("ウ", "カ").index(path[path.index("エ") + 1]) + 1, shortest]
+            for path in stamped if len(path) - 1 == 5]
+
+
+def logic_014():
+    conflicts = ("アイ", "イウ", "ウア", "エア", "エウ", "オイ", "オウ")
+    solutions = []
+    for times in product((1, 2, 3), repeat=5):
+        schedule = dict(zip("アイウエオ", times))
+        if schedule["ア"] == 2 and schedule["イ"] < schedule["ウ"] and all(
+            schedule[a] != schedule[b] for a, b in conflicts
+        ):
+            solutions.append([schedule["エ"], schedule["オ"]])
+    return solutions
+
+
+def logic_015():
+    # 最後の1個を取る手を除き、相手に負ける状態を渡せる手を列挙する。
+    winning_moves = {1: []}
+    for left in range(2, 13):
+        winning_moves[left] = [take for take in (1, 2) if take < left and not winning_moves[left - take]]
+    return [[first, reply] for first in winning_moves[12] for reply in winning_moves[12 - first - 2]]
+
+
 # ---- 空間把握の検算 ----
 
 def roll_net(cells):
@@ -526,6 +595,17 @@ def spatial_008():
     return [[len(first & second), len(first | second)]]
 
 
+def cell_rotations(cells):
+    """平行移動で左上をそろえ、裏返さずに回したマスの形を求める。"""
+    rotations = set()
+    for _ in range(4):
+        left = min(x for x, _ in cells)
+        top = min(y for _, y in cells)
+        rotations.add(frozenset((x - left, y - top) for x, y in cells))
+        cells = {(-y, x) for x, y in cells}
+    return rotations
+
+
 def spatial_009():
     piece = {(1, 0), (2, 0), (0, 1), (1, 1), (1, 2)}
     holes = [
@@ -535,20 +615,67 @@ def spatial_009():
         {(2, 0), (1, 1), (2, 1), (3, 1), (3, 2)},
     ]
 
-    def normalize(cells):
-        left = min(x for x, _ in cells)
-        top = min(y for _, y in cells)
-        return frozenset((x - left, y - top) for x, y in cells)
+    rotations = cell_rotations(piece)
+    return [[i] for i, hole in enumerate(holes, 1) if cell_rotations(hole) & rotations]
 
-    rotations = set()
-    for _ in range(4):
-        rotations.add(normalize(piece))
-        piece = {(-y, x) for x, y in piece}
-    return [[i] for i, hole in enumerate(holes, 1) if normalize(hole) in rotations]
+
+def spatial_010():
+    top, bottom, right, left, front, back = (1, 4, 2, 5, 3, 6)
+    tops = []
+    for direction in ("right", "away", "right"):
+        if direction == "right":
+            top, bottom, right, left = left, right, top, bottom
+        else:
+            top, bottom, front, back = front, back, bottom, top
+        tops.append(top)
+    return [tops[1:]]
+
+
+def spatial_011():
+    overlaps = ("ウア", "アエ", "エイ")  # 見える札、かくれた札
+    options = ("ウエアイ", "イエアウ", "ウアエイ", "アウイエ")
+    return [[options.index("".join(order)) + 1] for order in permutations("アイウエ")
+            if all(order.index(upper) < order.index(lower) for upper, lower in overlaps)]
+
+
+def spatial_012():
+    # 一辺と穴の一辺。土台の高さ1.2、穴の底の高さ3、最上面の高さ4。
+    options = [(4, 0), (3, 1), (4, 1), (3, 0)]
+    return [[options.index((4 if z < 1.2 else 3, int(z > 3))) + 1 for z in (3.5, 2.05, 0.55)]]
+
+
+def spatial_013():
+    widths = [2, 4, 2, 4]
+    start = widths[0] // 2
+    goal = sum(widths[:3]) + 1
+    forward = goal - start
+    backward = sum(widths) - forward
+    shortest = min(forward, backward)
+    return [[choice, length] for choice, length in enumerate((forward, backward), 1) if length == shortest]
+
+
+def spatial_014():
+    painted = []
+    for x, y, z in product(range(3), range(3), range(2)):
+        faces = (x == 0, x == 2, y == 0, y == 2, z == 0, z == 1)
+        painted.append(sum(faces))
+    return [[painted.count(2), painted.count(1)]]
+
+
+def spatial_015():
+    cuts = [(1, 4, 2, 3), (2, 2, 3, 2), (1, 2, 3, 4), (1, 3, 3, 3)]
+    solutions = []
+    for i, cut in enumerate(cuts, 1):
+        left = {(x, y) for y, width in enumerate(cut) for x in range(width)}
+        right = {(x, y) for y, width in enumerate(cut) for x in range(width, 5)}
+        flipped = {(-x, y) for x, y in left}
+        if (cell_rotations(left) | cell_rotations(flipped)) & cell_rotations(right):
+            solutions.append([i])
+    return solutions
 
 
 SOLVERS = {f"math/{i:03d}": globals()[f"math_{i:03d}"] for i in range(1, 31)}
-SOLVERS |= {f"{s}/{i:03d}": globals()[f"{s}_{i:03d}"] for s in ("logic", "spatial") for i in range(1, 10)}
+SOLVERS |= {f"{s}/{i:03d}": globals()[f"{s}_{i:03d}"] for s in ("logic", "spatial") for i in range(1, 16)}
 
 
 def texts(p, for_child=True):

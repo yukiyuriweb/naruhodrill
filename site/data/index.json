@@ -458,6 +458,48 @@
    "lv": "Lv.3",
    "area": "はしから 切りかえ方を 決める",
    "status": "published"
+  },
+  {
+   "id": "010",
+   "title": "上の たなに ある カード",
+   "lv": "Lv.2〜3",
+   "area": "二つの きまりを つないで 考える",
+   "status": "published"
+  },
+  {
+   "id": "011",
+   "title": "二人とも 本当って 本当？",
+   "lv": "Lv.3",
+   "area": "ほかの 人の 発言についての 発言を 考える",
+   "status": "published"
+  },
+  {
+   "id": "012",
+   "title": "重いのか、かるいのか",
+   "lv": "Lv.3",
+   "area": "はかりの 結果を 重ねて 石を しぼる",
+   "status": "published"
+  },
+  {
+   "id": "013",
+   "title": "青い スタンプを 通る 道",
+   "lv": "Lv.3",
+   "area": "進める 向きと 通る 回数を 合わせる",
+   "status": "published"
+  },
+  {
+   "id": "014",
+   "title": "同じ 時間に できない 仕事",
+   "lv": "Lv.3",
+   "area": "図で 仕事の 時間を しぼる",
+   "status": "published"
+  },
+  {
+   "id": "015",
+   "title": "さいごを 取らない ゲーム",
+   "lv": "Lv.3",
+   "area": "少ない ところから 勝つ 手を 見つける",
+   "status": "published"
   }
  ],
  "spatial": [
@@ -522,6 +564,48 @@
    "title": "回して はまる ピース",
    "lv": "Lv.3",
    "area": "形の 出っぱりを たどって 回す",
+   "status": "published"
+  },
+  {
+   "id": "010",
+   "title": "ころがした 箱の 上の 面",
+   "lv": "Lv.3",
+   "area": "ころがす たびに 面が どこへ うつるか",
+   "status": "published"
+  },
+  {
+   "id": "011",
+   "title": "絵カードは どの じゅん？",
+   "lv": "Lv.3",
+   "area": "見えなく なった ふちから 重なりを 考える",
+   "status": "published"
+  },
+  {
+   "id": "012",
+   "title": "切る 高さを かえると",
+   "lv": "Lv.3",
+   "area": "あなの 深さと 外の 形を いっしょに 見る",
+   "status": "published"
+  },
+  {
+   "id": "013",
+   "title": "箱の まわりを 通る ひも",
+   "lv": "Lv.3",
+   "area": "四つの 面を つないで 道の 長さを くらべる",
+   "status": "published"
+  },
+  {
+   "id": "014",
+   "title": "色が 二つの 面に つく つみ木",
+   "lv": "Lv.3",
+   "area": "かどと ふちに ある つみ木を 分ける",
+   "status": "published"
+  },
+  {
+   "id": "015",
+   "title": "同じ 形が 二つ できる 切り方",
+   "lv": "Lv.3",
+   "area": "切った あとの 形を 回して 重ねる",
    "status": "published"
   }
  ]
