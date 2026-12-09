@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 185" width="320" height="185">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 3x4 グリッド (セル 52x52, 左上 x=56, y=14) -->
+    <!-- 行0 -->
+    <rect x="56" y="14" width="52" height="52" fill="#e5edf3" stroke="#25364a" stroke-width="1.6"/>
+    <text x="82" y="48" font-size="22" font-weight="bold">1</text>
+    <rect x="108" y="14" width="52" height="52" fill="#fffefa" stroke="#25364a" stroke-width="1.6"/>
+    <text x="134" y="47" font-size="18" fill="#798da0">ア</text>
+    <rect x="160" y="14" width="52" height="52" fill="#fffefa" stroke="#25364a" stroke-width="1.6"/>
+    <text x="186" y="47" font-size="18" fill="#798da0">イ</text>
+    <rect x="212" y="14" width="52" height="52" fill="#e5edf3" stroke="#25364a" stroke-width="1.6"/>
+    <text x="238" y="48" font-size="22" font-weight="bold">2</text>
+
+    <!-- 行1 -->
+    <rect x="56" y="66" width="52" height="52" fill="#fffefa" stroke="#25364a" stroke-width="1.6"/>
+    <text x="82" y="99" font-size="18" fill="#798da0">ウ</text>
+    <rect x="108" y="66" width="52" height="52" fill="#e5edf3" stroke="#25364a" stroke-width="1.6"/>
+    <text x="134" y="100" font-size="22" font-weight="bold">3</text>
+    <rect x="160" y="66" width="52" height="52" fill="#fffefa" stroke="#25364a" stroke-width="1.6"/>
+    <text x="186" y="99" font-size="18" fill="#798da0">エ</text>
+    <rect x="212" y="66" width="52" height="52" fill="#fffefa" stroke="#25364a" stroke-width="1.6"/>
+    <text x="238" y="99" font-size="18" fill="#798da0">オ</text>
+
+    <!-- 行2 -->
+    <rect x="56" y="118" width="52" height="52" fill="#e5edf3" stroke="#25364a" stroke-width="1.6"/>
+    <text x="82" y="152" font-size="22" font-weight="bold">2</text>
+    <rect x="108" y="118" width="52" height="52" fill="#fffefa" stroke="#25364a" stroke-width="1.6"/>
+    <text x="134" y="151" font-size="18" fill="#798da0">カ</text>
+    <rect x="160" y="118" width="52" height="52" fill="#fffefa" stroke="#25364a" stroke-width="1.6"/>
+    <text x="186" y="151" font-size="18" fill="#798da0">キ</text>
+    <rect x="212" y="118" width="52" height="52" fill="#e5edf3" stroke="#25364a" stroke-width="1.6"/>
+    <text x="238" y="152" font-size="22" font-weight="bold">1</text>
+  </g>
+</svg>

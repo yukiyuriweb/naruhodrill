@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 175" width="380" height="175">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 左の岸 -->
+    <rect x="10" y="24" width="112" height="136" rx="8" fill="#f4faee" stroke="#798da0" stroke-width="1.5"/>
+    <text x="66" y="46" font-size="14" font-weight="bold">こちらぎし</text>
+    <!-- 大人2人 -->
+    <rect x="20" y="58" width="92" height="24" rx="5" fill="#f8dc9d" stroke="#25364a" stroke-width="1.3"/>
+    <text x="66" y="75" font-size="13">大人 70kg</text>
+    <rect x="20" y="86" width="92" height="24" rx="5" fill="#f8dc9d" stroke="#25364a" stroke-width="1.3"/>
+    <text x="66" y="103" font-size="13">大人 70kg</text>
+    <!-- 子ども2人 -->
+    <rect x="20" y="114" width="92" height="19" rx="5" fill="#b9e2ef" stroke="#25364a" stroke-width="1.3"/>
+    <text x="66" y="128" font-size="12">子ども 40kg</text>
+    <rect x="20" y="136" width="92" height="19" rx="5" fill="#b9e2ef" stroke="#25364a" stroke-width="1.3"/>
+    <text x="66" y="150" font-size="12">子ども 40kg</text>
+
+    <!-- 川 -->
+    <rect x="128" y="24" width="144" height="136" rx="6" fill="#eef7fc" stroke="#798da0" stroke-width="1.2"/>
+    <path d="M142 52 Q160 46 178 52 T214 52 T250 52" fill="none" stroke="#96cde9" stroke-width="1.8"/>
+    <path d="M142 138 Q160 132 178 138 T214 138 T250 138" fill="none" stroke="#96cde9" stroke-width="1.8"/>
+    <!-- ボート -->
+    <path d="M150 84 L250 84 L238 112 L162 112 Z" fill="#fff7e4" stroke="#25364a" stroke-width="1.8"/>
+    <text x="200" y="102" font-size="13" font-weight="bold">100kg まで</text>
+    <text x="200" y="74" font-size="13">ボート</text>
+
+    <!-- 右の岸 -->
+    <rect x="278" y="24" width="92" height="136" rx="8" fill="#f4faee" stroke="#798da0" stroke-width="1.5"/>
+    <text x="324" y="46" font-size="14" font-weight="bold">むこうぎし</text>
+    <text x="324" y="98" font-size="13" fill="#798da0">全員を</text>
+    <text x="324" y="116" font-size="13" fill="#798da0">はこぶ</text>
+  </g>
+</svg>

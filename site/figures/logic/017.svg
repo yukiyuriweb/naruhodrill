@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 225" width="360" height="225">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 丸テーブル -->
+    <circle cx="180" cy="112" r="54" fill="#fff7e4" stroke="#25364a" stroke-width="1.8"/>
+    <text x="180" y="118" font-size="14" fill="#798da0">テーブル</text>
+    <!-- 向かい合わせの補助線（点線） -->
+    <line x1="180" y1="62" x2="180" y2="162" stroke="#d9e1e9" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="137" y1="87" x2="223" y2="137" stroke="#d9e1e9" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="223" y1="87" x2="137" y2="137" stroke="#d9e1e9" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <!-- 席1 (12時): はる -->
+    <circle cx="180" cy="30" r="21" fill="#b9e2ef" stroke="#25364a" stroke-width="1.7"/>
+    <text x="180" y="27" font-size="13">①</text>
+    <text x="180" y="43" font-size="13" font-weight="bold">はる</text>
+    <!-- 席2 (2時) -->
+    <circle cx="251" cy="71" r="21" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="251" y="77" font-size="17">②</text>
+    <!-- 席3 (4時) -->
+    <circle cx="251" cy="153" r="21" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="251" y="159" font-size="17">③</text>
+    <!-- 席4 (6時) -->
+    <circle cx="180" cy="194" r="21" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="180" y="200" font-size="17">④</text>
+    <!-- 席5 (8時) -->
+    <circle cx="109" cy="153" r="21" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="109" y="159" font-size="17">⑤</text>
+    <!-- 席6 (10時) -->
+    <circle cx="109" cy="71" r="21" fill="#fffefa" stroke="#25364a" stroke-width="1.7"/>
+    <text x="109" y="77" font-size="17">⑥</text>
+  </g>
+</svg>

@@ -450,6 +450,95 @@ def logic_015():
     return [[first, reply] for first in winning_moves[12] for reply in winning_moves[12 - first - 2]]
 
 
+def logic_016():
+    # 3つの箱のラベル（「赤だけ」「青だけ」「赤と青」）はすべてまちがい。
+    contents = ("赤だけ", "青だけ", "赤と青")
+    colors = {"赤だけ": {"赤"}, "青だけ": {"青"}, "赤と青": {"赤", "青"}}
+    valid = [assign for assign in permutations(contents) if all(a != b for a, b in zip(assign, contents))]
+    first = [i + 1 for i in range(3)
+             if all(len([a for a in valid if c in colors[a[i]]]) <= 1 for c in ("赤", "青"))]
+    second = [contents.index(a[1]) + 1 for a in valid if "赤" in colors[a[2]]]
+    return [[f, s] for f in first for s in second]
+
+
+def logic_017():
+    # 6人丸テーブル。1〜6が時計回り。向かいは (1,4),(2,5),(3,6)。
+    names = ("はる", "あき", "かな", "そう", "なお", "みお")
+    opp = {1: 4, 4: 1, 2: 5, 5: 2, 3: 6, 6: 3}
+    adj = lambda a, b: abs(a - b) in (1, 5)
+    choices = ("あき", "そう", "なお", "みお")
+    solutions = []
+    for seats in permutations(range(1, 7)):
+        s = dict(zip(names, seats))
+        if (s["はる"] == 1 and opp[s["はる"]] == s["かな"]
+                and adj(s["はる"], s["みお"]) and s["みお"] != 2
+                and adj(s["そう"], s["なお"]) and opp[s["あき"]] == s["そう"]):
+            seat3 = next(name for name, seat in s.items() if seat == 3)
+            solutions.append([s["あき"], choices.index(seat3) + 1])
+    return solutions
+
+
+def logic_018():
+    # 大人2人(各70kg)、子ども2人(各40kg)、ボート100kgまで。行き帰り各1回。
+    start, goal = (2, 2, 0), (0, 0, 1)
+    dist = {start: 0}
+    queue = [(start, 0, None)]
+    min_steps = None
+    first_moves = set()
+    options = [(1, 0), (0, 1), (0, 2)]
+    while queue:
+        (la, lc, side), steps, first = queue.pop(0)
+        if min_steps is not None and steps > min_steps:
+            continue
+        if (la, lc, side) == goal:
+            min_steps = steps
+            first_moves.add(first)
+            continue
+        ra, rc = 2 - la, 2 - lc
+        for da, dc in ((1, 0), (0, 1), (0, 2)):
+            if side == 0 and da <= la and dc <= lc:
+                nxt = (la - da, lc - dc, 1)
+            elif side == 1 and da <= ra and dc <= rc:
+                nxt = (la + da, lc + dc, 0)
+            else:
+                continue
+            if nxt not in dist or dist[nxt] == steps + 1:
+                dist[nxt] = steps + 1
+                queue.append((nxt, steps + 1, first or (da, dc)))
+    return [[options.index(fm) + 1, min_steps] for fm in first_moves]
+
+
+def logic_019():
+    # 3x4 のマス。数字マスには星がなく、上下左右の星の数を示す。
+    clues = {(0, 0): 1, (0, 3): 2, (1, 1): 3, (2, 0): 2, (2, 3): 1}
+    targets = ((0, 1), (1, 2), (2, 2))  # ア, エ, キ
+    solutions = []
+    for bits in product((0, 1), repeat=12):
+        grid = {(r, c): bits[r * 4 + c] for r in range(3) for c in range(4)}
+        if any(grid[pos] for pos in clues):
+            continue
+        if all(sum(grid.get((r + dr, c + dc), 0) for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1))) == v
+               for (r, c), v in clues.items()):
+            stars_in_targets = [i + 1 for i, pos in enumerate(targets) if grid[pos]]
+            if len(stars_in_targets) == 1:
+                solutions.append([stars_in_targets[0], sum(grid.values())])
+    return solutions
+
+
+def logic_020():
+    # 4人の順位。3人の発言はそれぞれ「1つ本当・1つうそ」。
+    people = ("りく", "めい", "そら", "たいち")
+    solutions = []
+    for order in permutations(people):
+        r = {name: i + 1 for i, name in enumerate(order)}
+        c1 = (r["りく"] == 1) + (r["めい"] == 4) == 1
+        c2 = (r["そら"] == 1) + (r["たいち"] == 2) == 1
+        c3 = (r["りく"] == 2) + (r["そら"] == 3) == 1
+        if c1 and c2 and c3:
+            solutions.append([people.index(order[0]) + 1, people.index(order[1]) + 1])
+    return solutions
+
+
 # ---- 空間把握の検算 ----
 
 def roll_net(cells):
@@ -674,8 +763,99 @@ def spatial_015():
     return solutions
 
 
+def spatial_016():
+    # 7セグメントの鏡像反転。並び順と各数字を左右反転する。
+    mirror = {"0": "0", "1": "1", "2": "5", "5": "2", "8": "8", ":": ":"}
+    flip = lambda s: "".join(mirror[ch] for ch in reversed(s))
+    opts1 = ("02:51", "05:21", "15:20", "20:51")
+    opts2 = ("51:20", "21:50", "05:12", "02:15")
+    return [[opts1.index(flip("12:50")) + 1, opts2.index(flip("02:15")) + 1]]
+
+
+def spatial_017():
+    # 3x3 の積み木。正面(左から 3,2,2)、右横(手前から 2,3,1)。
+    front, right = (3, 2, 2), (2, 3, 1)
+    totals = []
+    for vals in product(range(4), repeat=9):
+        grid = (vals[0:3], vals[3:6], vals[6:9])
+        if tuple(map(max, grid)) == right and tuple(map(max, zip(*grid))) == front:
+            totals.append(sum(vals))
+    return [[min(totals), max(totals)]] if totals else []
+
+
+def spatial_018():
+    # 十字型展開図: 上(+y)=丸, 前(+z)=右向き矢印(+x), 右(+x)=上向き三角(+y)
+    axes = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
+    rotations = []
+    for x in axes:
+        for y in axes:
+            if sum(a * b for a, b in zip(x, y)) == 0:
+                z = (x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0])
+                rotations.append((x, y, z))
+    apply = lambda r, v: tuple(sum(r[i][j] * v[j] for j in range(3)) for i in range(3))
+    base = {(0, 1, 0): ("O", None), (0, 0, 1): ("A", (1, 0, 0)), (1, 0, 0): ("T", (0, 1, 0))}
+    valid = set()
+    for r in rotations:
+        cube = {apply(r, n): (k, apply(r, d) if d else None) for n, (k, d) in base.items()}
+        view = (cube.get((0, 1, 0)), cube.get((0, 0, 1)), cube.get((1, 0, 0)))
+        if all(view):
+            valid.add(view)
+    options = [
+        (("T", (0, 0, 1)), ("O", None), ("A", (0, -1, 0))),
+        (("T", (0, 0, 1)), ("O", None), ("A", (0, 1, 0))),
+        (("T", (0, 0, -1)), ("O", None), ("A", (0, 1, 0))),
+        (("O", None), ("T", (0, 1, 0)), ("A", (0, 0, -1))),
+    ]
+    return [[i] for i, opt in enumerate(options, 1) if opt in valid]
+
+
+def spatial_019():
+    # 正方形 [0,100]^2 を y=x、x+y=100 で2回折る。
+    # 左の直角の角 (50,50) は x=68 で切り、上の鋭角 (100,0) は x-y=68 で切る。
+    def unfold(pts):
+        s = set(pts)
+        s |= {(100 - y, 100 - x) for x, y in s}
+        s |= {(y, x) for x, y in s}
+        return s
+
+    hole_corners = unfold([(68, 32), (68, 68)])
+    hole_kind = "square" if hole_corners == {(32, 32), (32, 68), (68, 32), (68, 68)} else "diamond"
+    cut_corners = len(unfold([(100, 0)]))
+    options = [("square", 2), ("diamond", 2), ("square", 4), ("diamond", 4)]
+    return [[options.index((hole_kind, cut_corners)) + 1, cut_corners]]
+
+
+def spatial_020():
+    # 3x3 の色つきタワー。row0=上, row2=下; col0=左, col2=右。
+    towers = {(0, 1): ("赤", 3), (1, 0): ("青", 2), (1, 2): ("黄", 1), (2, 1): ("緑", 2)}
+    # (1) アの向き（左から右を見る）で見えない色
+    visible_west = set()
+    for r in range(3):
+        for h in (1, 2, 3):
+            for c in (0, 1, 2):
+                if (r, c) in towers and towers[(r, c)][1] >= h:
+                    visible_west.add(towers[(r, c)][0])
+                    break
+    hidden = [i for i, c in enumerate(("赤", "青", "黄", "緑"), 1) if c not in visible_west]
+    # (2) イの向き（右から左を見る）: 左から row2, row1, row0; 手前から col2, col1, col0
+    east_view = []
+    for r in (2, 1, 0):
+        col = []
+        for h in (1, 2, 3):
+            seen = next((towers[(r, c)][0] for c in (2, 1, 0) if (r, c) in towers and towers[(r, c)][1] >= h), None)
+            col.append(seen)
+        east_view.append(tuple(col))
+    options = [
+        (("赤", "赤", "赤"), ("黄", "青", None), ("緑", "緑", None)),
+        (("緑", "緑", None), ("黄", "青", None), ("赤", "赤", "赤")),
+        (("緑", "緑", None), ("青", "黄", None), ("赤", "赤", "赤")),
+        (("緑", "緑", None), ("青", "青", None), ("赤", "赤", "赤")),
+    ]
+    return [[h, options.index(tuple(east_view)) + 1] for h in hidden]
+
+
 SOLVERS = {f"math/{i:03d}": globals()[f"math_{i:03d}"] for i in range(1, 31)}
-SOLVERS |= {f"{s}/{i:03d}": globals()[f"{s}_{i:03d}"] for s in ("logic", "spatial") for i in range(1, 16)}
+SOLVERS |= {f"{s}/{i:03d}": globals()[f"{s}_{i:03d}"] for s in ("logic", "spatial") for i in range(1, 21)}
 
 
 def texts(p, for_child=True):

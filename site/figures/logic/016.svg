@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 165" width="380" height="165">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 箱1: 赤だけ -->
+    <rect x="22" y="34" width="96" height="82" rx="8" fill="#fff7e4" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="18" y="24" width="104" height="16" rx="4" fill="#e3b76e" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="34" y="60" width="72" height="36" rx="5" fill="#fffefa" stroke="#798da0" stroke-width="1.4"/>
+    <text x="70" y="84" font-size="16" font-weight="bold" fill="#c55245">赤だけ</text>
+    <text x="70" y="142" font-size="14">①の 箱</text>
+
+    <!-- 箱2: 青だけ -->
+    <rect x="142" y="34" width="96" height="82" rx="8" fill="#fff7e4" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="138" y="24" width="104" height="16" rx="4" fill="#e3b76e" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="154" y="60" width="72" height="36" rx="5" fill="#fffefa" stroke="#798da0" stroke-width="1.4"/>
+    <text x="190" y="84" font-size="16" font-weight="bold" fill="#28708a">青だけ</text>
+    <text x="190" y="142" font-size="14">②の 箱</text>
+
+    <!-- 箱3: 赤と青 -->
+    <rect x="262" y="34" width="96" height="82" rx="8" fill="#fff7e4" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="258" y="24" width="104" height="16" rx="4" fill="#e3b76e" stroke="#25364a" stroke-width="1.8"/>
+    <rect x="274" y="60" width="72" height="36" rx="5" fill="#fffefa" stroke="#798da0" stroke-width="1.4"/>
+    <text x="310" y="84" font-size="16" font-weight="bold">赤と 青</text>
+    <text x="310" y="142" font-size="14">③の 箱</text>
+  </g>
+</svg>

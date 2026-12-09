@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 175" width="380" height="175">
+  <g font-family="sans-serif" fill="#25364a" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="100" y="24" font-size="14" font-weight="bold">正面から 見た 形</text>
+    <line x1="44" y1="136" x2="156" y2="136" stroke="#798da0" stroke-width="1.8"/>
+    <rect x="52" y="104" width="32" height="32" fill="#b9e2ef" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="52" y="72" width="32" height="32" fill="#b9e2ef" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="52" y="40" width="32" height="32" fill="#b9e2ef" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="84" y="104" width="32" height="32" fill="#b9e2ef" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="84" y="72" width="32" height="32" fill="#b9e2ef" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="116" y="104" width="32" height="32" fill="#b9e2ef" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="116" y="72" width="32" height="32" fill="#b9e2ef" stroke="#25364a" stroke-width="1.6"/>
+    <text x="68" y="156" font-size="12" fill="#798da0">左</text>
+    <text x="132" y="156" font-size="12" fill="#798da0">右</text>
+
+    <text x="278" y="24" font-size="14" font-weight="bold">右横から 見た 形</text>
+    <line x1="222" y1="136" x2="334" y2="136" stroke="#798da0" stroke-width="1.8"/>
+    <rect x="230" y="104" width="32" height="32" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="230" y="72" width="32" height="32" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="262" y="104" width="32" height="32" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="262" y="72" width="32" height="32" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="262" y="40" width="32" height="32" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <rect x="294" y="104" width="32" height="32" fill="#f8dc9d" stroke="#25364a" stroke-width="1.6"/>
+    <text x="246" y="156" font-size="12" fill="#798da0">手前</text>
+    <text x="310" y="156" font-size="12" fill="#798da0">おく</text>
+  </g>
+</svg>
