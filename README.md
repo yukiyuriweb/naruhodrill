@@ -14,16 +14,18 @@
 ## 構成
 
 - `site/` … 静的サイト（HTML・CSS・JS）と問題データ（`site/data/<教科>/NNN.json`）
+- `functions/_middleware.js` … Cloudflare Pages Functions（外部送信・Cookie なしでアクセスログを D1 に記録）
+- `wrangler.toml` / `schema.sql` … Cloudflare Pages・D1（`naruhodrill-logs`）の設定とスキーマ
 - `site/tools/build.py` … 問題の検算・形式チェックと、公開する問題だけを `dist/` に書き出す処理
-- `.githooks/pre-push` … `main` を push すると、検算して `site/tools/deploy.sh` で公開する
-- `site/tools/merge.sh` … PR を squash でマージして、そのまま公開する（`sh site/tools/merge.sh <PR番号>`）。GitHub の画面からマージすると公開されないので、マージはこれで行う
-- `site/tools/deploy.sh.sample` … `deploy.sh` の見本。コピーして送り先（`DEST`）を書き換えて使う（`deploy.sh` はサーバーの情報を含むので git に入れない）
+- `site/tools/accesslog.py` … Cloudflare D1 からアクセスログを取得して `logs/access/` に集計保存
+- `.githooks/pre-push` … `main` を push すると、検算して Cloudflare Pages に公開する
+- `site/tools/merge.sh` … PR を squash でマージして、そのまま Cloudflare Pages に公開する（`sh site/tools/merge.sh <PR番号>`）
 
 ```sh
 git config core.hooksPath .githooks   # 最初に一度だけ
-cp site/tools/deploy.sh.sample site/tools/deploy.sh   # 最初に一度だけ。DEST を書き換える
 uv run site/tools/build.py            # 検算と index.json の作成（下書きも含む）
-uv run site/tools/serve.py            # ローカルで確認（http://localhost:8002/）。review.html の公開・下書きの切り替えもこれで動く
+uv run site/tools/serve.py            # ローカルで確認（http://localhost:8002/）。review.html・access.html もこれで動く
+task deploy                           # Cloudflare Pages へ手動デプロイ
 ```
 
 問題の `status` が `published` のものだけが公開されます。

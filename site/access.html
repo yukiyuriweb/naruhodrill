@@ -61,8 +61,8 @@
     <section class="card"><h2>見つからなかった URL（404）</h2><div id="notFound"></div></section>
   </div>
   <p class="note">
-    Xserver の API は「その日の」ログしか返しません。前の日のログは、その日のうちに取得しておいた分だけが残ります（<code>logs/access/</code>、git には入りません）。
-    毎日取得するには <code>uv run site/tools/accesslog.py fetch</code> を 1日1回 動かしてください。<br>
+    Cloudflare Pages Functions が D1（<code>naruhodrill-logs</code>）に記録したアクセスログを、手元の <code>logs/access/</code>（git には入りません）へ取得して集計します。
+    「最新のログを取得」または <code>uv run site/tools/accesslog.py fetch</code> で直近14日分をまとめて取り込めます。<br>
     数え方：ページビューは HTML ページを開いた回数（ボットを除く）。訪問者は IP アドレスと ブラウザの組み合わせで数えています（IP はそのまま保存せず、ハッシュにしています）。
     iPad の Safari はふつう Mac と同じ名のりをするので、「Mac」には iPad が含まれます。
   </p>

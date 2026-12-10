@@ -10,3 +10,9 @@ tasks:
     desc: ローカル確認用サーバーを起動
     cmds:
       - uv run site/tools/serve.py {{.CLI_ARGS}}
+
+  deploy:
+    desc: 検算して dist/ を作成し Cloudflare Pages に公開
+    cmds:
+      - uv run site/tools/build.py --dist
+      - npx --yes wrangler pages deploy dist --project-name naruhodrill --branch main

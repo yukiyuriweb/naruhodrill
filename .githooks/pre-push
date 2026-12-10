@@ -1,5 +1,5 @@
 #!/bin/sh
-# main を push するとき、検算して naruhodrill.yukiyuriweb.com に公開する。
+# main を push するとき、検算して Cloudflare Pages（naruhodrill）に公開する。
 # 失敗したら push も止める（GitHub と公開中のサイトを食い違わせないため）。
 # 有効にするには: git config core.hooksPath .githooks
 set -eu
@@ -10,11 +10,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       echo "pre-push: コミットしていない変更があります。コミットするか退避してから push してください。" >&2
       exit 1
     fi
-    if [ ! -f site/tools/deploy.sh ]; then
-      echo "pre-push: site/tools/deploy.sh がありません。deploy.sh.sample をコピーして、送り先（DEST）を書き換えてください。" >&2
-      exit 1
-    fi
-    echo "pre-push: main を公開します" >&2
-    sh site/tools/deploy.sh
+    echo "pre-push: main を Cloudflare Pages に公開します" >&2
+    uv run site/tools/build.py --dist
+    npx --yes wrangler pages deploy dist --project-name naruhodrill --branch main
   fi
 done

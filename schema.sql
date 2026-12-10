@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS access_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  h TEXT NOT NULL UNIQUE,
+  t TEXT NOT NULL,
+  vid TEXT NOT NULL,
+  method TEXT NOT NULL,
+  target TEXT NOT NULL,
+  status INTEGER NOT NULL,
+  ref TEXT NOT NULL,
+  ua TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_access_logs_t ON access_logs(t);

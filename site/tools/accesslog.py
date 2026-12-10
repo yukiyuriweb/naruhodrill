@@ -4,11 +4,11 @@
 # ///
 """アクセスログの取得と集計（管理者の Mac でだけ使う）。
 
-    uv run site/tools/accesslog.py fetch      # 今日の分を取得して logs/access/ にためる
+    uv run site/tools/accesslog.py fetch      # 直近のログを Cloudflare D1 から取得して logs/access/ にためる
     uv run site/tools/accesslog.py summary 7  # 直近 7 日の集計を JSON で出す
 
-Xserver の API（xserver CLI）は「その日の」アクセスログしか返さないので、
-日ごとに取得してためておく。何度取得しても同じ行は二重に保存しない。
+Cloudflare Pages Functions が D1（naruhodrill-logs）に記録したアクセスログを、
+日ごとに logs/access/YYYY-MM-DD.jsonl へ保存する。何度取得しても同じ行は二重に保存しない。
 
 保存先の logs/ は git にも公開用の dist/ にも入れない。
 IP アドレスはそのまま保存せず、IP と User-Agent から作ったハッシュ（訪問者の目印）だけを残す。
@@ -30,11 +30,14 @@ LOGS = ROOT / "logs" / "access"
 SALT = ROOT / "logs" / ".salt"
 STATE = ROOT / "logs" / "last_fetch.json"
 
-DOMAIN = "yukiyuriweb.com"  # ログはこのドメインのものに、サブドメインの分もまとめて入っている
+D1_DB = "naruhodrill-logs"
 HOST = "naruhodrill.yukiyuriweb.com"
 
-PAGES = {"/": "トップ", "/index.html": "トップ", "/problem.html": "問題", "/dashboard.html": "がんばり",
-         "/records.html": "きろく", "/about.html": "このサイトについて"}
+PAGES = {"/": "トップ", "/index.html": "トップ",
+         "/problem.html": "問題", "/problem": "問題",
+         "/dashboard.html": "がんばり", "/dashboard": "がんばり",
+         "/records.html": "きろく", "/records": "きろく",
+         "/about.html": "このサイトについて", "/about": "このサイトについて"}
 BOT_RE = re.compile(r"bot|crawl|spider|slurp|facebookexternalhit|preview|curl|wget|python|go-http|headless|monitor|lighthouse", re.I)
 LINE_RE = re.compile(
     r'^(?P<host>\S+) (?P<ip>\S+) \S+ \S+ \[(?P<time>[^\]]+)\] "(?P<method>\S+) (?P<target>\S+)[^"]*" '
@@ -62,15 +65,19 @@ def parse(line: str, s: str):
     }
 
 
-def fetch() -> dict:
+def fetch(days: int = 14) -> dict:
+    since = (date.today() - timedelta(days=days)).isoformat()
+    sql = (
+        f"SELECT h, t, vid, method, target, status, ref, ua "
+        f"FROM access_logs WHERE t >= '{since}' ORDER BY id ASC;"
+    )
     out = subprocess.run(
-        ["xserver", "--format", "json", "server", "log", "access", "--domain", DOMAIN, "--keyword", HOST.split(".")[0],
-         "--lines", "100000"],
-        capture_output=True, text=True, timeout=120)
+        ["npx", "--yes", "wrangler", "d1", "execute", D1_DB, "--remote", "--json", "--command", sql],
+        cwd=ROOT, capture_output=True, text=True, timeout=120)
     if out.returncode != 0:
-        raise RuntimeError(f"xserver CLI が失敗しました: {out.stderr.strip()[:300]}")
-    s = salt()
-    rows = [r for r in (parse(l, s) for l in json.loads(out.stdout).get("log", "").splitlines()) if r]
+        raise RuntimeError(f"wrangler d1 execute が失敗しました: {out.stderr.strip()[:300]}")
+    payload = json.loads(out.stdout)
+    rows = payload[0].get("results", []) if payload else []
 
     LOGS.mkdir(parents=True, exist_ok=True)
     added = 0
@@ -129,7 +136,7 @@ def summary(days: int) -> dict:
             d["visitors"].add(r["vid"])
             pages[PAGES[u.path]] += 1
             visitors_dev[r["vid"]] = device(r["ua"])
-            if u.path == "/problem.html":
+            if u.path in ("/problem.html", "/problem"):
                 q = parse_qs(u.query)
                 if q.get("s") and q.get("id"):
                     problems[f"{q['s'][0]}/{q['id'][0]}"] += 1

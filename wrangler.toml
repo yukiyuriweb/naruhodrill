@@ -1,0 +1,8 @@
+name = "naruhodrill"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "naruhodrill-logs"
+database_id = "0b62e047-adc6-469c-b404-999614b2adef"
