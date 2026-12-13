@@ -24,6 +24,10 @@
   td { border-bottom: 1px solid var(--line); padding: 4px 6px; }
   td.n { text-align: right; font-variant-numeric: tabular-nums; width: 4em; }
   td.b { width: 35%; }
+  /* 長い URL（攻撃のリクエストなど）は 1 行で省略し、マウスを乗せると全文を出す */
+  table.clip { table-layout: fixed; }
+  table.clip td:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  table.clip td.b { width: 20%; }
   td.b span { display: block; height: 8px; border-radius: 4px; background: var(--accent); min-width: 2px; }
   .chart { position: relative; }
   .chart svg { display: block; width: 100%; height: auto; }
@@ -61,7 +65,7 @@
     <section class="card"><h2>見つからなかった URL（404）</h2><div id="notFound"></div></section>
   </div>
   <p class="note">
-    Cloudflare Pages Functions が D1（<code>naruhodrill-logs</code>）に記録したアクセスログを、手元の <code>logs/access/</code>（git には入りません）へ取得して集計します。
+    Cloudflare Worker が D1（<code>naruhodrill-logs</code>）に記録したアクセスログを、手元の <code>logs/access/</code>（git には入りません）へ取得して集計します。
     「最新のログを取得」または <code>uv run site/tools/accesslog.py fetch</code> で直近14日分をまとめて取り込めます。<br>
     数え方：ページビューは HTML ページを開いた回数（ボットを除く）。訪問者は IP アドレスと ブラウザの組み合わせで数えています（IP はそのまま保存せず、ハッシュにしています）。
     iPad の Safari はふつう Mac と同じ名のりをするので、「Mac」には iPad が含まれます。
@@ -85,10 +89,10 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const fmtTime = (iso) => { const d = new Date(iso); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 let days = 7;
 
-function table(rows, label = (k) => k) {
+function table(rows, label = (k) => k, clip = false) {
   if (!rows.length) return `<p class="note">まだ ありません。</p>`;
   const max = Math.max(...rows.map((r) => r[1]));
-  return `<table>${rows.map(([k, n]) => `<tr><td>${esc(label(k))}</td><td class="b"><span style="width:${(n / max) * 100}%"></span></td><td class="n">${n}</td></tr>`).join("")}</table>`;
+  return `<table${clip ? ' class="clip"' : ""}>${rows.map(([k, n]) => `<tr><td title="${esc(label(k))}">${esc(label(k))}</td><td class="b"><span style="width:${(n / max) * 100}%"></span></td><td class="n">${n}</td></tr>`).join("")}</table>`;
 }
 
 function chart(daily) {
@@ -141,7 +145,7 @@ async function load() {
   document.getElementById("pages").innerHTML = table(d.pages);
   document.getElementById("devices").innerHTML = table(d.devices);
   document.getElementById("referrers").innerHTML = table(d.referrers);
-  document.getElementById("notFound").innerHTML = table(d.notFound);
+  document.getElementById("notFound").innerHTML = table(d.notFound, undefined, true);
   const st = d.stored.count ? `保存済み：${d.stored.from} 〜 ${d.stored.to}（${d.stored.count}日分）` : "まだ ログを取得していません";
   document.getElementById("status").textContent = `${st}${d.lastFetch ? `・最終取得 ${fmtTime(d.lastFetch.fetchedAt)}` : ""}`;
 }
