@@ -14,22 +14,24 @@
 ## 構成
 
 - `site/` … 静的サイト（HTML・CSS・JS）と問題データ（`site/data/<教科>/NNN.json`）
-- `functions/_middleware.js` … Cloudflare Pages Functions（外部送信・Cookie なしでアクセスログを D1 に記録）
-- `wrangler.toml` / `schema.sql` … Cloudflare Pages・D1（`naruhodrill-logs`）の設定とスキーマ
+- `src/index.js` … Cloudflare Worker（外部送信・Cookie なしでアクセスログを D1 に記録。静的ファイルは `dist/` を Workers Static Assets で配信）
+- `wrangler.toml` / `schema.sql` … Cloudflare Workers・D1（`naruhodrill-logs`）の設定とスキーマ
 - `site/tools/build.py` … 問題の検算・形式チェックと、公開する問題だけを `dist/` に書き出す処理
 - `site/tools/accesslog.py` … Cloudflare D1 からアクセスログを取得して `logs/access/` に集計保存
-- `site/_headers` / `site/_routes.json` … Cloudflare Pages のレスポンスヘッダーと、Functions を通すパスの指定
-- `.github/workflows/deploy.yml` … 検算して Cloudflare Pages に公開する（`main` への push は本番、PR はプレビュー。プレビューの URL は PR にコメントされる）
+- `site/_headers` … 静的ファイルのレスポンスヘッダー
 - `package.json` … 使う wrangler のバージョンを固定する
 
 ```sh
 npm ci                                # 最初に一度だけ（wrangler を入れる）
 uv run site/tools/build.py            # 検算と index.json の作成（下書きも含む）
 uv run site/tools/serve.py            # ローカルで確認（http://localhost:8002/）。review.html・access.html もこれで動く
-task deploy                           # Cloudflare Pages へ手動デプロイ（Actions が使えないとき）
+task deploy                           # Cloudflare Workers へ手動デプロイ（普段は Workers Builds が公開する）
 ```
 
-GitHub Actions からの公開には、リポジトリのシークレット `CLOUDFLARE_API_TOKEN`（Cloudflare Pages: Edit の権限）と `CLOUDFLARE_ACCOUNT_ID` が要ります。
+公開は Cloudflare Workers Builds（GitHub 連携）が行う。`main` に push すると本番に、ほかのブランチはプレビューに公開される。プレビューには D1 をつながないので、アクセスログは記録されない。Workers Builds の設定は次のとおり。
+
+- ビルドコマンド: `uv run site/tools/build.py --dist`
+- デプロイコマンド: `npx wrangler deploy`（既定）
 
 問題の `status` が `published` のものだけが公開されます。
 

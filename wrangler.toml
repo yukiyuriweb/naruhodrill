@@ -1,8 +1,27 @@
 name = "naruhodrill"
+main = "src/index.js"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "dist"
+
+# dist/ は site/tools/build.py --dist が作る（Workers Builds のビルドコマンドでも同じものを実行する）
+[assets]
+directory = "dist"
+binding = "ASSETS"
+# ページの HTML（と存在しないパス）だけ Worker を通してアクセスログを記録する。静的ファイルは直接配信する
+run_worker_first = [
+  "/*",
+  "!/css/*",
+  "!/js/*",
+  "!/data/*",
+  "!/figures/*",
+  "!/icons/*",
+  "!/sw.js",
+  "!/manifest.webmanifest",
+]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "naruhodrill-logs"
 database_id = "0b62e047-adc6-469c-b404-999614b2adef"
+
+# PR などのプレビューは本番の設定を引き継がない。D1 をつながないので、プレビューへのアクセスは記録されない
+[previews]

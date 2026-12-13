@@ -12,7 +12,7 @@ tasks:
       - uv run site/tools/serve.py {{.CLI_ARGS}}
 
   deploy:
-    desc: 検算して dist/ を作成し Cloudflare Pages に手動で公開（普段は GitHub Actions が公開する）
+    desc: 検算して dist/ を作成し Cloudflare Workers に手動で公開（普段は Workers Builds が公開する）
     cmds:
       - uv run site/tools/build.py --dist
       - npm run deploy
