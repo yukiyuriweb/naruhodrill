@@ -12,7 +12,6 @@ tasks:
       - uv run site/tools/serve.py {{.CLI_ARGS}}
 
   deploy:
-    desc: 検算して dist/ を作成し Cloudflare Pages に公開
+    desc: 検算して dist/ を作成し Cloudflare Workers に手動で公開（普段は Workers Builds が公開する）
     cmds:
-      - uv run site/tools/build.py --dist
-      - npx --yes wrangler pages deploy dist --project-name naruhodrill --branch main
+      - npm run deploy  # wrangler.toml の [build] で検算と dist/ の作成も行う
