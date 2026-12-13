@@ -24,8 +24,7 @@
 ```sh
 npm ci                                # 最初に一度だけ（wrangler を入れる）
 uv run site/tools/build.py            # 検算と index.json の作成（下書きも含む）
-uv run site/tools/serve.py            # ローカルで確認（http://localhost:8002/）。review.html・access.html もこれで動く
-task deploy                           # Cloudflare Workers へ手動デプロイ（普段は Workers Builds が公開する）
+task serve                            # ローカルで確認（http://localhost:8002/）。review.html・access.html もこれで動く
 ```
 
 公開は Cloudflare Workers Builds（GitHub 連携）が行う。`main` に push すると本番に、ほかのブランチはプレビューに公開される。プレビューには D1 をつながないので、アクセスログは記録されない。検算と `dist/` の作成は `wrangler.toml` の `[build]` で wrangler が行うので、Workers Builds のビルドコマンドは空でよい（デプロイコマンドは既定の `npx wrangler deploy`、プレビューは `npx wrangler preview`）。
