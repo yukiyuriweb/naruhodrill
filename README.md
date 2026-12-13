@@ -18,15 +18,18 @@
 - `wrangler.toml` / `schema.sql` … Cloudflare Pages・D1（`naruhodrill-logs`）の設定とスキーマ
 - `site/tools/build.py` … 問題の検算・形式チェックと、公開する問題だけを `dist/` に書き出す処理
 - `site/tools/accesslog.py` … Cloudflare D1 からアクセスログを取得して `logs/access/` に集計保存
-- `.githooks/pre-push` … `main` を push すると、検算して Cloudflare Pages に公開する
-- `site/tools/merge.sh` … PR を squash でマージして、そのまま Cloudflare Pages に公開する（`sh site/tools/merge.sh <PR番号>`）
+- `site/_headers` / `site/_routes.json` … Cloudflare Pages のレスポンスヘッダーと、Functions を通すパスの指定
+- `.github/workflows/deploy.yml` … 検算して Cloudflare Pages に公開する（`main` への push は本番、PR はプレビュー。プレビューの URL は PR にコメントされる）
+- `package.json` … 使う wrangler のバージョンを固定する
 
 ```sh
-git config core.hooksPath .githooks   # 最初に一度だけ
+npm ci                                # 最初に一度だけ（wrangler を入れる）
 uv run site/tools/build.py            # 検算と index.json の作成（下書きも含む）
 uv run site/tools/serve.py            # ローカルで確認（http://localhost:8002/）。review.html・access.html もこれで動く
-task deploy                           # Cloudflare Pages へ手動デプロイ
+task deploy                           # Cloudflare Pages へ手動デプロイ（Actions が使えないとき）
 ```
+
+GitHub Actions からの公開には、リポジトリのシークレット `CLOUDFLARE_API_TOKEN`（Cloudflare Pages: Edit の権限）と `CLOUDFLARE_ACCOUNT_ID` が要ります。
 
 問題の `status` が `published` のものだけが公開されます。
 

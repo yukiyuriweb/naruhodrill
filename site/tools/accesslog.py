@@ -14,10 +14,8 @@ Cloudflare Pages Functions が D1（naruhodrill-logs）に記録したアクセ�
 IP アドレスはそのまま保存せず、IP と User-Agent から作ったハッシュ（訪問者の目印）だけを残す。
 """
 
-import hashlib
 import json
 import re
-import secrets
 import subprocess
 import sys
 from collections import Counter
@@ -27,7 +25,6 @@ from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 LOGS = ROOT / "logs" / "access"
-SALT = ROOT / "logs" / ".salt"
 STATE = ROOT / "logs" / "last_fetch.json"
 
 D1_DB = "naruhodrill-logs"
@@ -39,30 +36,6 @@ PAGES = {"/": "トップ", "/index.html": "トップ",
          "/records.html": "きろく", "/records": "きろく",
          "/about.html": "このサイトについて", "/about": "このサイトについて"}
 BOT_RE = re.compile(r"bot|crawl|spider|slurp|facebookexternalhit|preview|curl|wget|python|go-http|headless|monitor|lighthouse", re.I)
-LINE_RE = re.compile(
-    r'^(?P<host>\S+) (?P<ip>\S+) \S+ \S+ \[(?P<time>[^\]]+)\] "(?P<method>\S+) (?P<target>\S+)[^"]*" '
-    r'(?P<status>\d{3}) (?P<size>\S+) "(?P<ref>[^"]*)" "(?P<ua>[^"]*)"')
-
-
-def salt() -> str:
-    if not SALT.exists():
-        SALT.parent.mkdir(parents=True, exist_ok=True)
-        SALT.write_text(secrets.token_hex(16))
-    return SALT.read_text().strip()
-
-
-def parse(line: str, s: str):
-    m = LINE_RE.match(line)
-    if not m or m["host"] != HOST:
-        return None
-    t = datetime.strptime(m["time"], "%d/%b/%Y:%H:%M:%S %z")
-    return {
-        "h": hashlib.sha256(line.encode()).hexdigest()[:20],  # 同じ行を二重に保存しないため
-        "t": t.isoformat(),
-        "vid": hashlib.sha256(f"{s}|{m['ip']}|{m['ua']}".encode()).hexdigest()[:16],
-        "method": m["method"], "target": m["target"], "status": int(m["status"]),
-        "ref": m["ref"], "ua": m["ua"],
-    }
 
 
 def fetch(days: int = 14) -> dict:
@@ -72,7 +45,7 @@ def fetch(days: int = 14) -> dict:
         f"FROM access_logs WHERE t >= '{since}' ORDER BY id ASC;"
     )
     out = subprocess.run(
-        ["npx", "--yes", "wrangler", "d1", "execute", D1_DB, "--remote", "--json", "--command", sql],
+        ["npx", "wrangler", "d1", "execute", D1_DB, "--remote", "--json", "--command", sql],
         cwd=ROOT, capture_output=True, text=True, timeout=120)
     if out.returncode != 0:
         raise RuntimeError(f"wrangler d1 execute が失敗しました: {out.stderr.strip()[:300]}")

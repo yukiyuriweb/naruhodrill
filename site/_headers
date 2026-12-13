@@ -1,0 +1,13 @@
+# Cloudflare Pages response headers.
+# HTML, JS, CSS and problem data are revalidated on every request so updates arrive at once
+# (Pages' default, "public, max-age=0, must-revalidate"). Images change rarely, so they are cached for a day.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/icons/*
+  Cache-Control: public, max-age=86400
+
+/figures/*
+  Cache-Control: public, max-age=86400
