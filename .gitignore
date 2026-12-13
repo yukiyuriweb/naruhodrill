@@ -4,4 +4,3 @@ __pycache__/
 node_modules/
 logs/
 .wrangler/
-site/tools/deploy.sh
