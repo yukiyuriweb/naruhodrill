@@ -28,10 +28,7 @@ uv run site/tools/serve.py            # ローカルで確認（http://localhost
 task deploy                           # Cloudflare Workers へ手動デプロイ（普段は Workers Builds が公開する）
 ```
 
-公開は Cloudflare Workers Builds（GitHub 連携）が行う。`main` に push すると本番に、ほかのブランチはプレビューに公開される。プレビューには D1 をつながないので、アクセスログは記録されない。Workers Builds の設定は次のとおり。
-
-- ビルドコマンド: `uv run site/tools/build.py --dist`
-- デプロイコマンド: `npx wrangler deploy`（既定）
+公開は Cloudflare Workers Builds（GitHub 連携）が行う。`main` に push すると本番に、ほかのブランチはプレビューに公開される。プレビューには D1 をつながないので、アクセスログは記録されない。検算と `dist/` の作成は `wrangler.toml` の `[build]` で wrangler が行うので、Workers Builds のビルドコマンドは空でよい（デプロイコマンドは既定の `npx wrangler deploy`、プレビューは `npx wrangler preview`）。
 
 問題の `status` が `published` のものだけが公開されます。
 

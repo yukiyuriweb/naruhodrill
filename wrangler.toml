@@ -2,7 +2,10 @@ name = "naruhodrill"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
-# dist/ は site/tools/build.py --dist が作る（Workers Builds のビルドコマンドでも同じものを実行する）
+# wrangler deploy・preview・dev の前に、検算して dist/ を作る（Workers Builds でもこれでビルドされる）
+[build]
+command = "uv run site/tools/build.py --dist"
+
 [assets]
 directory = "dist"
 binding = "ASSETS"
