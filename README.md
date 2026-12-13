@@ -18,6 +18,7 @@
 - `wrangler.toml` / `schema.sql` … Cloudflare Workers・D1（`naruhodrill-logs`）の設定とスキーマ
 - `site/tools/build.py` … 問題の検算・形式チェックと、公開する問題だけを `dist/` に書き出す処理
 - `site/tools/accesslog.py` … Cloudflare D1 からアクセスログを取得して `logs/access/` に集計保存
+- `site/tools/test_accesslog.py` … `accesslog.py` のテスト（`uv run site/tools/test_accesslog.py`）
 - `site/_headers` … 静的ファイルのレスポンスヘッダー
 - `package.json` … 使う wrangler のバージョンを固定する
 

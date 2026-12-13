@@ -38,6 +38,18 @@ PAGES = {"/": "トップ", "/index.html": "トップ",
 BOT_RE = re.compile(r"bot|crawl|spider|slurp|facebookexternalhit|preview|curl|wget|python|go-http|headless|monitor|lighthouse", re.I)
 
 
+def wrangler_error(stdout: str, stderr: str) -> str:
+    """wrangler の失敗理由。--json のときエラーは標準出力に JSON で出て、標準エラーは空になる"""
+    try:
+        err = json.loads(stdout)["error"]
+        msg = " / ".join([err["text"], *(n["text"] for n in err.get("notes", []))])
+        if err.get("code") == 10000:  # 認証エラー（ログインの期限切れなど）
+            msg += "（npx wrangler login でログインし直してください）"
+        return msg
+    except (ValueError, KeyError, TypeError):
+        return (stderr.strip() or stdout.strip())[:300]
+
+
 def fetch(days: int = 14) -> dict:
     since = (date.today() - timedelta(days=days)).isoformat()
     sql = (
@@ -48,7 +60,7 @@ def fetch(days: int = 14) -> dict:
         ["npx", "wrangler", "d1", "execute", D1_DB, "--remote", "--json", "--command", sql],
         cwd=ROOT, capture_output=True, text=True, timeout=120)
     if out.returncode != 0:
-        raise RuntimeError(f"wrangler d1 execute が失敗しました: {out.stderr.strip()[:300]}")
+        raise RuntimeError(f"wrangler d1 execute が失敗しました: {wrangler_error(out.stdout, out.stderr)}")
     payload = json.loads(out.stdout)
     rows = payload[0].get("results", []) if payload else []
 
@@ -138,7 +150,11 @@ def summary(days: int) -> dict:
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "fetch"
     if cmd == "fetch":
-        print(json.dumps(fetch(), ensure_ascii=False))
+        try:
+            print(json.dumps(fetch(), ensure_ascii=False))
+        except Exception as e:
+            # launchd のログ（logs/fetch.log）で、いつ何で失敗したかが分かるようにする。終了コードは 1
+            sys.exit(f"{datetime.now().astimezone().isoformat(timespec='seconds')} {e}")
     elif cmd == "summary":
         print(json.dumps(summary(int(sys.argv[2]) if len(sys.argv) > 2 else 7), ensure_ascii=False, indent=1))
     else:
